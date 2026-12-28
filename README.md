@@ -13,7 +13,16 @@ The `data.ipynb` notebook retrieves electricity consumption data from the EPIAS 
 - **Data Consolidation**: Combines all yearly CSV files into a single file (`bileşik_tüketim.csv`) using pandas' `pd.concat`.
 
 ### Notes
-- The script uses hardcoded credentials, which should be secured (e.g., using environment variables) in a production environment.
+- Set the `EPIAS_USERNAME` and `EPIAS_PASSWORD` environment variables in the environment that launches Jupyter before running `data.ipynb`. Missing or empty values stop execution before any API request. Never enter real credentials into notebook cells or commit them. For example, in Bash, enter the values interactively and then start Jupyter from the same terminal:
+
+  ```bash
+  read -r -p "EPİAŞ username: " EPIAS_USERNAME
+  read -rs -p "EPİAŞ password: " EPIAS_PASSWORD; printf '\n'
+  export EPIAS_USERNAME EPIAS_PASSWORD
+  jupyter notebook
+  ```
+
+- HTTP errors report the status code, not the raw response body.
 - The API requests are made for each year sequentially, and the resulting CSV files are merged into a single dataset for further processing.
 
 ## 2. Data Preprocessing (`preprocessing.ipynb`)
